@@ -171,25 +171,81 @@ body {
 }
 
 /* The phone tab bar's open-page capsule (MobileTabBar): one element, a
-   quarter of the bar wide, that glides to the tapped button. */
+   third of the bar wide, that glides to the tapped tab. The outer part
+   moves; the lens inside carries the look. While gliding, the lens turns
+   to clear glass and swells a little past the bar, then settles back into
+   a soft frosted capsule - the way iOS tab bars move. */
 .sutra-tabpill {
   position: absolute;
   inset: 0 auto 0 0;
   width: 25%;
+  pointer-events: none;
+  transition:
+    transform 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.25s ease;
+}
+.sutra-tablens {
+  position: absolute;
+  inset: 0;
   border-radius: 999px;
   background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.1));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     inset 0 0 0 1px rgb(255 255 255 / 0.12),
     0 4px 12px -4px rgb(0 0 0 / 0.5);
-  pointer-events: none;
   transition:
-    transform 0.42s cubic-bezier(0.32, 0.72, 0, 1),
-    opacity 0.25s ease;
+    transform 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.sutra-tabpill.is-moving .sutra-tablens {
+  transform: scale(1.14, 1.2);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02) 60%, rgb(255 255 255 / 0.05));
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 0.65),
+    inset 0 -1px 1px rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px rgb(255 255 255 / 0.38),
+    inset 0 0 14px rgb(255 255 255 / 0.1),
+    0 8px 20px -8px rgb(0 0 0 / 0.55);
 }
 @media (prefers-reduced-motion: reduce) {
-  .sutra-tabpill {
+  .sutra-tabpill,
+  .sutra-tablens {
     transition: none;
+  }
+  .sutra-tabpill.is-moving .sutra-tablens {
+    transform: none;
+  }
+}
+
+/* The phone tab bar and its round search button. Most phones get solid glass,
+   matching the navbar (live blur flickered on Android). iPhones, where Safari
+   blurs smoothly, get see-through "liquid glass": the page shows through,
+   blurred, with a bright lens edge, as in iOS apps. */
+.sutra-liquid {
+  background: linear-gradient(180deg, rgb(52 42 44), rgb(30 23 25) 55%, rgb(24 18 20));
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -1px 0 rgb(0 0 0 / 0.4),
+    0 14px 32px -12px rgb(0 0 0 / 0.75);
+}
+@supports (-webkit-touch-callout: none) {
+  .sutra-liquid {
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.16),
+      rgb(255 255 255 / 0.04) 45%,
+      rgb(255 255 255 / 0.09)
+    );
+    -webkit-backdrop-filter: blur(16px) saturate(200%) brightness(1.08);
+    backdrop-filter: blur(16px) saturate(200%) brightness(1.08);
+    border-color: rgb(255 255 255 / 0.24);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.45),
+      inset 0 -1px 1px rgb(0 0 0 / 0.25),
+      0 0 0 0.5px rgb(0 0 0 / 0.5),
+      0 14px 30px -12px rgb(0 0 0 / 0.65);
   }
 }
 

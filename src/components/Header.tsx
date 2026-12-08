@@ -13,6 +13,7 @@ import { Logo } from "@/components/Logo";
 import SearchBar from "@/components/SearchBar";
 import { CollectionsPanel, useCollectionsMenu } from "@/components/CollectionsMenu";
 import { MOBILE_BAR_HIDDEN, PHONE_SEARCH_EVENT } from "@/sutra-mobile/MobileTabBar";
+import { showBag } from "@/sutra-mobile/showBag";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -113,7 +114,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const openCart = useCartStore((s) => s.openCart);
   const cartItems = useCartStore((s) => s.items);
   const saved = useWishlistStore((s) => s.saved);
   const user = useAuthStore((s) => s.user);
@@ -258,7 +258,7 @@ export default function Header() {
           )}
 
           <motion.button
-            onClick={openCart}
+            onClick={showBag}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.92 }}
             // Phones reach the bag from the bottom tab bar, so it shows up here

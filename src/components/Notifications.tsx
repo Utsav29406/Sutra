@@ -3,8 +3,8 @@
 import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import toast, { resolveValue, useToaster, type Toast } from "react-hot-toast";
 import Photo from "@/components/Photo";
-import { useCartStore } from "@/lib/store/cart";
 import { usePhone } from "@/sutra-mobile/usePhone";
+import { showBag } from "@/sutra-mobile/showBag";
 
 /*
  * The site's notifications: react-hot-toast keeps the queue and the timers
@@ -203,7 +203,7 @@ function Lead({ t }: { t: Toast }) {
 
 /**
  * "Added to your bag", with the piece's photo and name and a View bag button
- * that opens the bag. Adding the same piece again refreshes the one card.
+ * that opens the bag (the Bag page on phones). Adding the same piece again refreshes the one card.
  */
 export function toastAddedToBag(name: string, image: string) {
   toast.success(
@@ -217,7 +217,7 @@ export function toastAddedToBag(name: string, image: string) {
         onClick={() => {
           // All of them, so none sits over the bag as it opens.
           toast.dismiss();
-          useCartStore.getState().openCart();
+          showBag();
         }}
         className="shrink-0 whitespace-nowrap rounded-full border border-accent-light/40 px-3 py-1.5 text-xs font-medium max-md:px-2.5 max-md:py-1 text-accent-light transition-colors hover:bg-accent-light/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-light"
       >
